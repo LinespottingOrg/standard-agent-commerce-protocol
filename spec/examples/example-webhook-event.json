@@ -1,0 +1,46 @@
+{
+  "id": "evt_01je5q7m2k",
+  "type": "checkout.confirmed",
+  "created": "2026-12-04T09:07:42Z",
+  "checkout_id": "co_7f3a91",
+  "agent_reference": {
+    "key_id": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ",
+    "mandate_id": "mnd_2026_12_0042",
+    "checkout_id": "co_7f3a91",
+    "ref": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91"
+  },
+  "data": {
+    "checkout": {
+      "checkout_id": "co_7f3a91",
+      "status": "confirmed",
+      "created_at": "2026-12-04T09:01:12Z",
+      "expires_at": "2026-12-04T09:15:00Z",
+      "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb",
+      "order": {
+        "order_id": "ord_5521",
+        "confirmed_at": "2026-12-04T09:07:41Z",
+        "agent_reference": {
+          "key_id": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ",
+          "mandate_id": "mnd_2026_12_0042",
+          "checkout_id": "co_7f3a91",
+          "ref": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91"
+        }
+      },
+      "authority_check": {
+        "status": "covered",
+        "mandate_id": "mnd_2026_12_0042",
+        "level": "consumer",
+        "approvals_verified": [
+          "apr_2026_12_9917"
+        ],
+        "audit_event_id": "aud_88123"
+      },
+      "agent_reference": {
+        "key_id": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ",
+        "mandate_id": "mnd_2026_12_0042",
+        "checkout_id": "co_7f3a91",
+        "ref": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91"
+      }
+    }
+  }
+}

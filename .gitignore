@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+.env
+.env.*
+*.pem
+*.key
+dist/
+.DS_Store
+.phpunit.result.cache
+plugins/generic/node/store/
+plugins/shopify/store/

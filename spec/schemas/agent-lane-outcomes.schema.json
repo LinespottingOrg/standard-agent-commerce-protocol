@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agenthandelstandard.se/schemas/agent-lane-outcomes.schema.json",
+  "title": "SACP agent lane outcomes",
+  "description": "Bodies a shop returns for phase errors, rate limits and autonomous checkout it does not offer. Error bodies are problem+json (RFC 9457) members plus the members below. Added in SACP 1.2.0-draft, extended in 1.3.0-draft.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/PhaseMismatch"
+    },
+    {
+      "$ref": "#/$defs/PhaseUndeclared"
+    },
+    {
+      "$ref": "#/$defs/PhaseConflict"
+    },
+    {
+      "$ref": "#/$defs/RateLimited"
+    },
+    {
+      "$ref": "#/$defs/AutonomousNotOffered"
+    }
+  ],
+  "$defs": {
+    "PhaseMismatch": {
+      "description": "HTTP 400. The path does not match the declared agent_phase.",
+      "type": "object",
+      "required": [
+        "code",
+        "declared",
+        "required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "phase_mismatch"
+        },
+        "declared": {
+          "enum": [
+            "shopping",
+            "checkout"
+          ]
+        },
+        "required": {
+          "enum": [
+            "shopping",
+            "checkout"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PhaseUndeclared": {
+      "description": "HTTP 400. The shop advertises agent.lane and the request has no agent_phase.",
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "phase_undeclared"
+        },
+        "path": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PhaseConflict": {
+      "description": "HTTP 400. The header and the body declare different values.",
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "phase_conflict"
+        },
+        "header": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RateLimited": {
+      "description": "HTTP 429. The phase rate limit was exceeded.",
+      "type": "object",
+      "required": [
+        "code",
+        "agent_phase",
+        "retry_after_seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "rate_limited"
+        },
+        "agent_phase": {
+          "enum": [
+            "shopping",
+            "checkout"
+          ]
+        },
+        "retry_after_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "AutonomousNotOffered": {
+      "description": "HTTP 403. checkout_mode is autonomous and the shop does not advertise checkout.autonomous.",
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "autonomous_not_offered"
+        },
+        "checkout_mode": {
+          "const": "autonomous"
+        },
+        "type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

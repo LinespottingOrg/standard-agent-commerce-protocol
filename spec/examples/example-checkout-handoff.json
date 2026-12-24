@@ -1,0 +1,21 @@
+{
+  "checkout_id": "co_7f3a91",
+  "status": "awaiting_human",
+  "created_at": "2026-12-04T09:01:12Z",
+  "expires_at": "2026-12-04T09:15:00Z",
+  "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb",
+  "handoff": {
+    "type": "swish",
+    "url": "https://shop.example.se/pay/co_7f3a91",
+    "expires_at": "2026-12-04T09:15:00Z"
+  },
+  "terms_check": {
+    "status": "match",
+    "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb"
+  },
+  "agent_reference": {
+    "key_id": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ",
+    "checkout_id": "co_7f3a91",
+    "ref": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/-/co_7f3a91"
+  }
+}

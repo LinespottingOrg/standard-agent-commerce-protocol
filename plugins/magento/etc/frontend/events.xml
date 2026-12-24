@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_checkout_index_index">
+        <observer name="sacp_handoff" instance="AgentTradeStandard\Sacp\Observer\Handoff"/>
+    </event>
+    <event name="sales_order_place_after">
+        <observer name="sacp_order_reference" instance="AgentTradeStandard\Sacp\Observer\OrderReference"/>
+    </event>
+</config>

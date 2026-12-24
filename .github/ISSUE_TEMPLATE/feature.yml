@@ -1,0 +1,24 @@
+name: Specification or plugin feedback
+description: A change to the Agentic Trade Standard or a reference plugin
+labels: []
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Specification
+        - WooCommerce
+        - Shopify
+        - Magento
+        - PrestaShop
+        - Generic runtime
+        - Another platform
+    validations:
+      required: true

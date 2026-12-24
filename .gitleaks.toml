@@ -1,0 +1,17 @@
+title = "SACP secret scan"
+
+[extend]
+useDefault = true
+
+# Example thumbprints and idempotency keys from the published draft are not credentials.
+[[allowlists]]
+description = "Specification examples and tests"
+rules = ["generic-api-key"]
+paths = [
+  '''spec/examples/example-mandate\.json''',
+  '''spec/examples/example-standing-mandate\.json''',
+  '''spec/docs/authority\.md''',
+  '''spec/docs/api\.md''',
+  '''packages/sacp-shop/test/signature\.test\.js''',
+  '''packages/sacp-shop-php/tests/run\.php''',
+]

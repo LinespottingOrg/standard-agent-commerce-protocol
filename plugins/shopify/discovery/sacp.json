@@ -1,0 +1,19 @@
+{
+  "protocol": "sacp",
+  "version": "1.3.0-draft",
+  "name": "Agentic Trade Standard",
+  "capabilities": ["catalog.search", "catalog.product", "shipping.quote", "negotiation.offer", "collection.items", "checkout.handoff", "checkout.status", "terms.binding", "agent.lane", "rest.profile"],
+  "endpoints": {
+    "catalog_search": "/apps/sacp/v1/catalog/search",
+    "catalog_product": "/apps/sacp/v1/catalog/product/{id}",
+    "shipping_quote": "/apps/sacp/v1/shipping/quote",
+    "negotiation_offer": "/apps/sacp/v1/negotiation/offer",
+    "collection_items": "/apps/sacp/v1/collection/items",
+    "checkout_prepare": "/apps/sacp/v1/checkout/prepare",
+    "checkout_status": "/apps/sacp/v1/checkout/{checkout_id}",
+    "checkout_cancel": "/apps/sacp/v1/checkout/{checkout_id}/cancel",
+    "jwks": "/.well-known/jwks.json"
+  },
+  "payment_handoff": ["swish", "iban", "card", "crypto"],
+  "extensions": {"rest": {"profile": "1.3", "level": "rest-checkout", "webhooks": true}}
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/LinespottingOrg/standard-agent-commerce-protocol/blob/main/sacp.identity.json
+    about: Report a vulnerability to the securityEmail in sacp.identity.json. There is no phone contact.

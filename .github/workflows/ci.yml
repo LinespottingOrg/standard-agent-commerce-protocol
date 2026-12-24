@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: sodium, curl, mbstring
+          coverage: none
+      - name: Install Composer
+        run: |
+          curl -sS https://getcomposer.org/installer | php
+          sudo mv composer.phar /usr/local/bin/composer
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - name: Composer audit
+        env:
+          COMPOSER_NO_AUDIT: "0"
+        run: |
+          set +e
+          out=$(composer audit --locked --working-dir=packages/sacp-shop-php 2>&1)
+          code=$?
+          printf '%s\n' "$out"
+          if [ "$code" -eq 0 ]; then
+            exit 0
+          fi
+          if printf '%s\n' "$out" | grep -q "No installed packages found"; then
+            echo "No third-party PHP packages are locked, so there is nothing to audit."
+            exit 0
+          fi
+          exit "$code"
+      - run: npm test
+      - run: npm run validate:examples
+      - run: php packages/sacp-shop-php/tests/run.php
+      - name: PHP syntax
+        run: find packages plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: PHP library copies match
+        run: |
+          for plugin in plugins/woocommerce plugins/magento plugins/prestashop; do
+            diff -q packages/sacp-shop-php/src/Crypto.php "$plugin/lib/Crypto.php"
+            diff -q packages/sacp-shop-php/src/Ssrf.php "$plugin/lib/Ssrf.php"
+            diff -q packages/sacp-shop-php/src/Shop.php "$plugin/lib/Shop.php"
+          done
+      - name: Redocly lint
+        run: npx --yes @redocly/cli@2.15.0 lint spec/openapi/sacp-v1.yaml --config redocly.yaml
+      - name: No phone numbers or plugin slug linespotting
+        run: |
+          if grep -R -n -i --exclude-dir=lib 'linespotting' plugins; then
+            echo "plugin tree must not say linespotting"
+            exit 1
+          fi
+          if grep -R -n -E --exclude-dir=node_modules --exclude-dir=.git --exclude=package-lock.json --exclude=LICENSE --exclude=LICENSE-spec --exclude=ci.yml 'tel:|\+[1-9][0-9]{7,}' .; then
+            echo "unexpected phone number"
+            exit 1
+          fi

@@ -1,0 +1,18 @@
+{
+  "sacp_approval_version": "1.1",
+  "approval_id": "apr_2026_12_9917",
+  "mandate_id": "mnd_2026_12_0042",
+  "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb",
+  "decision": "approved",
+  "approver": {
+    "id": "person:budget-owner-3",
+    "role": "budget-owner"
+  },
+  "decided_at": "2026-12-04T09:06:12Z",
+  "authentication": {
+    "method": "bankid",
+    "assurance": "high"
+  },
+  "policy_ref": "https://authority.example.org/policies/purchasing-2026-q4",
+  "signature": "<detached JWS over approval_id, mandate_id, terms_hash, decision and decided_at>"
+}

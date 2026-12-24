@@ -1,0 +1,65 @@
+{
+  "checkout_id": "co_7f3a91",
+  "status": "ready_to_confirm",
+  "created_at": "2026-12-04T09:01:12Z",
+  "expires_at": "2026-12-04T09:15:00Z",
+  "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb",
+  "terms": {
+    "sacp_terms_version": "1.1",
+    "quote_id": "q_8f3a2c71",
+    "merchant": {
+      "id": "shop.example.se",
+      "name": "Example Shop AB",
+      "origin": "https://shop.example.se"
+    },
+    "items": [
+      {
+        "id": "sku-1042",
+        "name": "Trail running shoes, size 43",
+        "qty": 1,
+        "unit_price": "1290.00",
+        "line_total": "1290.00",
+        "availability": "in_stock"
+      }
+    ],
+    "currency": "SEK",
+    "subtotal": "1290.00",
+    "taxes": [
+      {
+        "type": "vat",
+        "rate": "0.25",
+        "amount": "269.80",
+        "included": true
+      }
+    ],
+    "shipping": {
+      "method": "home-delivery",
+      "carrier": "Example Carrier",
+      "cost": "59.00",
+      "eta_date": "2026-12-09",
+      "destination": {
+        "country": "SE"
+      }
+    },
+    "total": "1349.00",
+    "valid_from": "2026-12-04T09:00:00Z",
+    "valid_until": "2026-12-04T09:15:00Z",
+    "tolerance": {
+      "price_increase_max_percent": "0",
+      "price_increase_max_amount": "0.00",
+      "shipping_cost_increase_max": "0.00",
+      "eta_delay_max_days": 0,
+      "total_increase_max": "0.00"
+    }
+  },
+  "terms_check": {
+    "status": "match",
+    "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb"
+  },
+  "agent_reference": {
+    "key_id": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ",
+    "mandate_id": "mnd_2026_12_0042",
+    "checkout_id": "co_7f3a91",
+    "ref": "dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91"
+  }
+}

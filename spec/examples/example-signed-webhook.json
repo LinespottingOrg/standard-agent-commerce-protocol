@@ -1,0 +1,22 @@
+{
+  "$comment": "Test vector for a SACP webhook delivery. The key pair was generated for this example and the private key was discarded. Verify with the public key in shop_public_jwk.",
+  "method": "POST",
+  "target_uri": "https://agent.example/hooks/sacp",
+  "headers": {
+    "Content-Type": "application/json",
+    "SACP-Webhook-Id": "evt_01je5q7m2k",
+    "Content-Digest": "sha-256=:GIjHKB6MJeyIhBhZzXulQPn+9tUxBVjoePRPaV9RBvE=:",
+    "Signature-Input": "sacpwh=(\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"sacp-webhook-id\");created=1796375262;expires=1796375562;nonce=\"w-91d03be4c7a8\";keyid=\"wUnyhuKK3awE7ycENiuc4yzof6zFazcQ4V0pPSa8NLc\";alg=\"ed25519\";tag=\"sacp-webhook-1\"",
+    "Signature": "sacpwh=:KJGBvPCfASnL2ZgnBUNSzkqZnaSEX0QQD5HulDouZg9RboorQ9FNM3BtZxJYPbw5z8omjrhJnZG0PbStK5LsCA==:"
+  },
+  "body": "{\"id\":\"evt_01je5q7m2k\",\"type\":\"checkout.confirmed\",\"created\":\"2026-12-04T09:07:42Z\",\"checkout_id\":\"co_7f3a91\",\"agent_reference\":{\"key_id\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ\",\"mandate_id\":\"mnd_2026_12_0042\",\"checkout_id\":\"co_7f3a91\",\"ref\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91\"},\"data\":{\"checkout\":{\"checkout_id\":\"co_7f3a91\",\"status\":\"confirmed\",\"created_at\":\"2026-12-04T09:01:12Z\",\"expires_at\":\"2026-12-04T09:15:00Z\",\"terms_hash\":\"sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb\",\"order\":{\"order_id\":\"ord_5521\",\"confirmed_at\":\"2026-12-04T09:07:41Z\",\"agent_reference\":{\"key_id\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ\",\"mandate_id\":\"mnd_2026_12_0042\",\"checkout_id\":\"co_7f3a91\",\"ref\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91\"}},\"authority_check\":{\"status\":\"covered\",\"mandate_id\":\"mnd_2026_12_0042\",\"level\":\"consumer\",\"approvals_verified\":[\"apr_2026_12_9917\"],\"audit_event_id\":\"aud_88123\"},\"agent_reference\":{\"key_id\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ\",\"mandate_id\":\"mnd_2026_12_0042\",\"checkout_id\":\"co_7f3a91\",\"ref\":\"dRkgvMoKa5Kry4nJd8QjnqBSOxvTzyWiXd9NVAFLYRQ/mnd_2026_12_0042/co_7f3a91\"}}}}",
+  "signature_base": "\"@method\": POST\n\"@target-uri\": https://agent.example/hooks/sacp\n\"content-type\": application/json\n\"content-digest\": sha-256=:GIjHKB6MJeyIhBhZzXulQPn+9tUxBVjoePRPaV9RBvE=:\n\"sacp-webhook-id\": evt_01je5q7m2k\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-type\" \"content-digest\" \"sacp-webhook-id\");created=1796375262;expires=1796375562;nonce=\"w-91d03be4c7a8\";keyid=\"wUnyhuKK3awE7ycENiuc4yzof6zFazcQ4V0pPSa8NLc\";alg=\"ed25519\";tag=\"sacp-webhook-1\"",
+  "shop_public_jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "9Dbny4XWHeMh_N_kO4T4GTtb7goRZaJ1BBHJxJTqkk0",
+    "kid": "wUnyhuKK3awE7ycENiuc4yzof6zFazcQ4V0pPSa8NLc",
+    "use": "sig",
+    "alg": "EdDSA"
+  }
+}

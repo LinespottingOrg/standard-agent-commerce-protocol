@@ -1,0 +1,12 @@
+name = "SACP"
+client_id = "replace-me"
+application_url = "https://shop.example"
+embedded = false
+
+[access_scopes]
+scopes = "read_products"
+
+[app_proxy]
+url = "https://app.example/proxy"
+prefix = "apps"
+subpath = "sacp"

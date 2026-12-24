@@ -1,0 +1,17 @@
+name: Bug
+description: A defect in the specification or a reference plugin
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: File or plugin
+      placeholder: plugins/woocommerce
+    validations:
+      required: true

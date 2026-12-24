@@ -1,0 +1,18 @@
+{
+  "name": "@agenttradestandard/sacp-shop",
+  "version": "1.3.0",
+  "description": "Reference shop implementation of the SACP (Agentic Trade Standard) REST profile 1.3.0-draft.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,105 @@
+{
+  "sacp_mandate_version": "1.1",
+  "mandate_id": "mnd_2026_12_0042",
+  "level": "enterprise",
+  "issuer": {
+    "id": "https://authority.example.org",
+    "kid": "2026-12-a"
+  },
+  "principal": {
+    "type": "organization",
+    "id": "org:example-buyer-ab",
+    "name": "Example Buyer AB"
+  },
+  "delegated_by": {
+    "id": "person:procurement-lead",
+    "role": "procurement-lead"
+  },
+  "delegation_chain": [
+    {
+      "delegator": "org:example-buyer-ab",
+      "delegate": "person:procurement-lead",
+      "max_per_transaction": {
+        "amount": "50000.00",
+        "currency": "SEK"
+      }
+    },
+    {
+      "delegator": "person:procurement-lead",
+      "delegate": "agent:buyer-agent-7",
+      "max_per_transaction": {
+        "amount": "10000.00",
+        "currency": "SEK"
+      }
+    }
+  ],
+  "agent": {
+    "id": "agent:buyer-agent-7",
+    "key_thumbprint": "NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs"
+  },
+  "scope": {
+    "categories": [
+      "office-supplies",
+      "it-accessories"
+    ],
+    "merchants": [
+      "shop.example.se"
+    ],
+    "countries": [
+      "SE"
+    ],
+    "currencies": [
+      "SEK"
+    ]
+  },
+  "limits": {
+    "per_transaction": {
+      "amount": "10000.00",
+      "currency": "SEK"
+    },
+    "per_period": [
+      {
+        "period": "month",
+        "amount": "50000.00",
+        "currency": "SEK"
+      }
+    ],
+    "max_transactions_per_period": 40,
+    "counter_uri": "https://authority.example.org/mandates/mnd_2026_12_0042/spend"
+  },
+  "approval_policy": {
+    "ref": "https://authority.example.org/policies/purchasing-2026-q4",
+    "sha256": "4a7c7df5b8488acc7c0443ca4eb74251b558cf041adf575e177f6db4c9b1459e",
+    "thresholds": [
+      {
+        "above": "1000.00",
+        "currency": "SEK",
+        "require": {
+          "approvals": 1,
+          "approver_roles": [
+            "budget-owner"
+          ]
+        }
+      },
+      {
+        "above": "7500.00",
+        "currency": "SEK",
+        "require": {
+          "approvals": 2,
+          "approver_roles": [
+            "budget-owner",
+            "finance-controller"
+          ]
+        }
+      }
+    ]
+  },
+  "revocation": {
+    "status_uri": "https://authority.example.org/mandates/mnd_2026_12_0042/status",
+    "max_check_age_seconds": 300
+  },
+  "validity": {
+    "not_before": "2026-12-01T00:00:00Z",
+    "not_after": "2026-12-31T23:59:59Z"
+  }
+}

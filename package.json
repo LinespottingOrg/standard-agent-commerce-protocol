@@ -1,0 +1,19 @@
+{
+  "name": "agent-trade-standard",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test packages/sacp-shop/test/*.test.js plugins/shopify/test/*.test.js",
+    "lint:openapi": "redocly lint spec/openapi/sacp-v1.yaml --config redocly.yaml",
+    "validate:examples": "node scripts/validate-examples.mjs",
+    "test:php": "php packages/sacp-shop-php/tests/run.php"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

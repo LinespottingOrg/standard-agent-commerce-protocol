@@ -1,0 +1,6 @@
+{
+  "id": "agent:buyer-agent-7",
+  "name": "Example Buyer Agent",
+  "agent_phase": "shopping",
+  "checkout_mode": "human_handoff"
+}

@@ -1,0 +1,12 @@
+{
+  "agent": {
+    "id": "agent:buyer-agent-7",
+    "name": "Example Buyer Agent",
+    "agent_phase": "checkout",
+    "checkout_mode": "autonomous"
+  },
+  "terms_hash": "sha256:8042bb8bd734bf15b1437a5630335263b0f6494700f4d92ef461049c1235f1fb",
+  "authority": {
+    "mandate_ref": "https://authority.example.org/mandates/mnd_2026_12_0042"
+  }
+}

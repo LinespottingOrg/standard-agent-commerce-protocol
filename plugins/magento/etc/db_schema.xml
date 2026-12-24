@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sacp_kv" resource="default" engine="innodb" comment="SACP nonce, idempotency and checkout records">
+        <column xsi:type="varchar" name="bucket" nullable="false" length="32"/>
+        <column xsi:type="varchar" name="item_key" nullable="false" length="191"/>
+        <column xsi:type="text" name="item_value" nullable="false"/>
+        <column xsi:type="bigint" name="expires_at" nullable="false" unsigned="true"/>
+        <constraint xsi:type="primary" referenceId="SACP_KV_PK">
+            <column name="bucket"/>
+            <column name="item_key"/>
+        </constraint>
+    </table>
+</schema>

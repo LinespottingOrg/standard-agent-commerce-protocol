@@ -1,0 +1,17 @@
+{
+  "name": "agenttradestandard/sacp-shop-php",
+  "description": "PHP reference for the SACP shop profile. No card data.",
+  "license": "Apache-2.0",
+  "type": "library",
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*",
+    "ext-openssl": "*",
+    "ext-sodium": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "AgentTradeStandard\\Sacp\\": "src/"
+    }
+  }
+}

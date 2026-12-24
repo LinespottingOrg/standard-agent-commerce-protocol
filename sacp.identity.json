@@ -1,0 +1,20 @@
+{
+  "acronym": "SACP",
+  "publicName": "Agentic Trade Standard",
+  "expansion": "Standard Agent Commerce Protocol",
+  "domain": "agentictradestandard.org",
+  "site": "https://agentictradestandard.org",
+  "securityEmail": "security@agentictradestandard.org",
+  "redirectAliases": [
+    "agenttradestandard.org",
+    "agentictradestandard.com",
+    "standardagentcommerceprotocol.org",
+    "standardagentcommerceprotocol.com"
+  ],
+  "swedishName": "Agenthandelstandard",
+  "swedishSite": "https://agenthandelstandard.se",
+  "draft": "1.3.0-draft",
+  "steward": "LineSpotting AB",
+  "specLicense": "CC-BY-4.0",
+  "codeLicense": "Apache-2.0"
+}

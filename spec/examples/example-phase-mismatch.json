@@ -1,0 +1,12 @@
+{
+  "type": "https://agenthandelstandard.se/api/#err-phase_mismatch",
+  "title": "Phase mismatch",
+  "status": 400,
+  "code": "phase_mismatch",
+  "detail": "The request declared agent_phase shopping on a checkout endpoint.",
+  "instance": "/checkout/prepare",
+  "retryable": false,
+  "declared": "shopping",
+  "required": "checkout",
+  "path": "/checkout/prepare"
+}
