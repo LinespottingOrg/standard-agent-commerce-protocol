@@ -9,6 +9,38 @@ import { MemoryStore } from "../src/store.js";
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const identity = JSON.parse(readFileSync(join(root, "sacp.identity.json"), "utf8"));
 
+function normalizeHost(host) {
+  return String(host || "")
+    .replace(/\.$/, "")
+    .toLowerCase();
+}
+
+function hostnameFromUrl(raw) {
+  try {
+    return normalizeHost(new URL(raw).hostname);
+  } catch {
+    return "";
+  }
+}
+
+function mentionsHost(text, host) {
+  const expected = normalizeHost(host);
+  if (!expected) return false;
+
+  for (const match of text.matchAll(/\bhttps?:\/\/[^\s"'`<>\\]+/gi)) {
+    const candidate = match[0].replace(/[),.;]+$/g, "");
+    if (hostnameFromUrl(candidate) === expected) return true;
+  }
+
+  for (const token of text.split(/[^A-Za-z0-9.-]+/)) {
+    const bare = token.replace(/^\.+|\.+$/g, "");
+    if (!bare) continue;
+    if (normalizeHost(bare) === expected) return true;
+    if (hostnameFromUrl(`https://${bare}`) === expected) return true;
+  }
+  return false;
+}
+
 test("discovery name and openapi URL come from sacp.identity.json", async () => {
   const pair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
   const shopPrivate = await crypto.subtle.exportKey("jwk", pair.privateKey);
@@ -54,6 +86,7 @@ test("code fallbacks match sacp.identity.json", () => {
 
 test("the canonical host lives only in sacp.identity.json and the code fallbacks", () => {
   const canonical = identity.domain;
+  const alias = identity.redirectAliases[0];
   const allowed = new Set([
     "sacp.identity.json",
     "packages/sacp-shop/src/shop.js",
@@ -81,12 +114,20 @@ test("the canonical host lives only in sacp.identity.json and the code fallbacks
       }
       const rel = path.slice(root.length + 1);
       if (rel === "packages/sacp-shop/test/identity.test.js") continue;
-      if (text.includes(canonical) && !allowed.has(rel)) hits.push(rel);
-      if (text.includes("agenttradestandard.org") && !aliasOnly.has(rel)) aliasHits.push(rel);
+      if (mentionsHost(text, canonical) && !allowed.has(rel)) hits.push(rel);
+      if (mentionsHost(text, alias) && !aliasOnly.has(rel)) aliasHits.push(rel);
       if (text.includes("Agent Trade Standard")) hits.push(`${rel} still says Agent Trade Standard`);
     }
   }
   walk(root);
+  assert.equal(mentionsHost(readFileSync(join(root, "sacp.identity.json"), "utf8"), canonical), true);
+  assert.equal(mentionsHost(readFileSync(join(root, "packages/sacp-shop/src/shop.js"), "utf8"), canonical), true);
+  assert.equal(mentionsHost(readFileSync(join(root, "README.md"), "utf8"), alias), true);
+  assert.equal(mentionsHost(`https://${alias}/`, alias), true);
+  assert.equal(new URL(identity.site).hostname, canonical);
+  assert.equal(mentionsHost(`https://${alias}.evil.example/`, alias), false);
+  assert.equal(mentionsHost(`https://evil.example/${alias}`, alias), true);
+  assert.equal(mentionsHost(`not${alias}`, alias), false);
   assert.deepEqual(hits, []);
   assert.deepEqual(aliasHits, []);
 });
