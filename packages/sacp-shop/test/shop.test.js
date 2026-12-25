@@ -64,7 +64,7 @@ async function signed(shop, agentPrivate, { method, path, body, phase, mode, ide
     targetUri,
     headers: {
       ...headers,
-      "content-digest": signature["content-digest"],
+      ...(signature["content-digest"] ? { "content-digest": signature["content-digest"] } : {}),
       "signature-input": signature["signature-input"],
       signature: signature.signature,
     },
@@ -148,6 +148,61 @@ test("discovery and jwks are public and checkout is a handoff", async () => {
   });
   assert.equal(auto.status, 403);
   assert.equal(JSON.parse(auto.body).code, "autonomous_not_offered");
+});
+
+test("a prepared checkout can be read back, confirmed and cancelled", async () => {
+  const agent = await agentKey();
+  const signing = await shopKey();
+  const events = [];
+  const shop = shopFor(agent, signing, {
+    request: async (_url, { body }) => {
+      events.push(JSON.parse(body.toString("utf8")).type);
+      return { status: 204, body: Buffer.alloc(0) };
+    },
+  });
+  const prepareBody = {
+    agent: { id: "agent:buyer", name: "Buyer", agent_phase: "checkout", checkout_mode: "human_handoff" },
+    items: [{ id: "sku-1042", qty: 1 }],
+    payment_handoff: "swish",
+    webhook: { url: "https://agent.example/hooks/sacp", events: ["checkout.confirmed", "checkout.cancelled"] },
+  };
+  const prepare = async (idem) => {
+    const response = await signed(shop, agent, {
+      method: "POST",
+      path: "/sacp/v1/checkout/prepare",
+      body: prepareBody,
+      phase: "checkout",
+      mode: "human_handoff",
+      idem,
+    });
+    assert.equal(response.status, 200, response.body);
+    return JSON.parse(response.body);
+  };
+  const read = (id) => signed(shop, agent, { method: "GET", path: `/sacp/v1/checkout/${id}`, phase: "checkout" });
+
+  const first = await prepare("idem-readback-0001");
+  const pending = await read(first.checkout_id);
+  assert.equal(pending.status, 200, pending.body);
+  assert.equal(JSON.parse(pending.body).status, "awaiting_human");
+
+  const confirmed = await shop.markConfirmed(first.checkout_id, "order-1001");
+  assert.equal(confirmed?.status, "confirmed");
+  const afterOrder = await read(first.checkout_id);
+  assert.equal(afterOrder.status, 200, afterOrder.body);
+  assert.equal(JSON.parse(afterOrder.body).order.order_id, "order-1001");
+
+  const second = await prepare("idem-readback-0002");
+  const cancelled = await signed(shop, agent, {
+    method: "POST",
+    path: `/sacp/v1/checkout/${second.checkout_id}/cancel`,
+    body: {},
+    phase: "checkout",
+    mode: "human_handoff",
+    idem: "idem-readback-0003",
+  });
+  assert.equal(cancelled.status, 200, cancelled.body);
+  assert.equal(JSON.parse(cancelled.body).status, "cancelled");
+  assert.deepEqual(events, ["checkout.confirmed", "checkout.cancelled"]);
 });
 
 test("search is unsigned shopping and a private webhook URL is refused", async () => {

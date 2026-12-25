@@ -601,7 +601,7 @@ export function createShop(options) {
   }
 
   async function loadCheckout(id, agentId, now) {
-    const raw = await store.get("checkout", id, now + 86400 * 30);
+    const raw = await store.get("checkout", id, now);
     if (!raw) return null;
     const checkout = JSON.parse(raw);
     if (checkout.agent_id !== agentId) return null;
@@ -942,7 +942,7 @@ export function createShop(options) {
 
   async function markConfirmed(checkoutId, orderId) {
     const now = nowFn();
-    const raw = await store.get("checkout", checkoutId, now + 86400 * 30);
+    const raw = await store.get("checkout", checkoutId, now);
     if (!raw) return null;
     const checkout = JSON.parse(raw);
     if (checkout.status === "confirmed") return checkout;

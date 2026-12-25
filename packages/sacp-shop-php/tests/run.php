@@ -153,4 +153,57 @@ $private = $shop->handle('POST', 'https://shop.example/sacp/v1/checkout/prepare'
 ], json_encode(['webhook' => ['url' => 'https://127.0.0.1/hook'], 'items' => [['id' => 'sku-1042', 'qty' => 1]]]));
 check(($private['status'] ?? 0) === 401, 'php unsigned checkout rejected');
 
+$events = [];
+$flowShop = new Shop([
+    'origin' => 'https://shop.example',
+    'basePath' => '/sacp/v1',
+    'currency' => 'SEK',
+    'merchantName' => 'Example',
+    'privateJwk' => $jwk,
+    'agents' => ['agent:buyer' => ['keys' => [$jwk]]],
+    'checkoutPath' => '/checkout',
+    'resolve' => static fn () => ['93.184.216.34'],
+    'poster' => static function (string $url, string $address, string $body) use (&$events): void {
+        $events[] = json_decode($body, true)['type'] ?? '';
+    },
+], new MemoryStore(), $catalog, static fn () => 1700000100);
+$call = static function (string $method, string $path, string $body, array $extra, string $nonce) use ($flowShop, $jwk): array {
+    $target = 'https://shop.example/sacp/v1' . $path;
+    $headers = ['sacp-agent-id' => 'agent:buyer', 'sacp-agent-phase' => 'checkout'] + $extra;
+    $components = ['@method', '@target-uri', 'sacp-agent-id'];
+    if ($body !== '') {
+        $headers['content-type'] = 'application/json';
+        array_push($components, 'content-type', 'content-digest');
+    }
+    if (isset($headers['idempotency-key'])) {
+        $components[] = 'idempotency-key';
+    }
+    $signed = Crypto::sign($method, $target, $headers, $body, $components, $jwk, 'sacp-1', 1700000100, $nonce);
+    if ($body !== '') {
+        $headers['content-digest'] = $signed['content-digest'];
+    }
+    $headers['signature-input'] = $signed['signature-input'];
+    $headers['signature'] = $signed['signature'];
+    $response = $flowShop->handle($method, $target, $headers, $body);
+    return [$response['status'] ?? 0, json_decode($response['body'] ?? '', true) ?? []];
+};
+$flowBody = (string) json_encode([
+    'agent' => ['id' => 'agent:buyer', 'agent_phase' => 'checkout', 'checkout_mode' => 'human_handoff'],
+    'items' => [['id' => 'sku-1042', 'qty' => 1]],
+    'payment_handoff' => 'swish',
+    'webhook' => ['url' => 'https://agent.example/hooks/sacp', 'events' => ['checkout.confirmed', 'checkout.cancelled']],
+]);
+$handoff = ['sacp-checkout-mode' => 'human_handoff'];
+[, $first] = $call('POST', '/checkout/prepare', $flowBody, $handoff + ['idempotency-key' => '"idem-php-readback-1"'], 'n-php-readback-1');
+[$readStatus, $read] = $call('GET', '/checkout/' . ($first['checkout_id'] ?? ''), '', [], 'n-php-readback-2');
+check($readStatus === 200 && ($read['status'] ?? '') === 'awaiting_human', 'php checkout read back');
+$confirmed = $flowShop->markConfirmed((string) ($first['checkout_id'] ?? ''), 'order-1001');
+check(($confirmed['status'] ?? '') === 'confirmed', 'php checkout confirmed');
+[$orderStatus, $order] = $call('GET', '/checkout/' . ($first['checkout_id'] ?? ''), '', [], 'n-php-readback-3');
+check($orderStatus === 200 && ($order['order']['order_id'] ?? '') === 'order-1001', 'php confirmed order read back');
+[, $second] = $call('POST', '/checkout/prepare', $flowBody, $handoff + ['idempotency-key' => '"idem-php-readback-2"'], 'n-php-readback-4');
+[$cancelStatus, $cancelled] = $call('POST', '/checkout/' . ($second['checkout_id'] ?? '') . '/cancel', '{"reason":"plans changed"}', $handoff + ['idempotency-key' => '"idem-php-readback-3"'], 'n-php-readback-5');
+check($cancelStatus === 200 && ($cancelled['status'] ?? '') === 'cancelled', 'php checkout cancelled');
+check($events === ['checkout.confirmed', 'checkout.cancelled'], 'php checkout webhooks');
+
 exit($failed === 0 ? 0 : 1);
