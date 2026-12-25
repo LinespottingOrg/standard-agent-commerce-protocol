@@ -144,6 +144,16 @@ check(($prepared['status'] ?? 0) === 200, 'php prepare status');
 check(($parsedPrepare['status'] ?? '') === 'awaiting_human', 'php handoff status');
 check(str_starts_with($parsedPrepare['handoff']['url'] ?? '', 'https://shop.example/checkout?sacp=co_'), 'php handoff url');
 check(isset($parsedPrepare['agent_reference']['ref']), 'php agent reference');
+foreach ([-3, 0, 1001, 2] as $n => $qty) {
+    $collected = $shop->handle('POST', 'https://shop.example/sacp/v1/collection/items', [
+        'content-type' => 'application/json',
+        'sacp-agent-id' => 'agent:buyer',
+        'sacp-agent-phase' => 'shopping',
+        'idempotency-key' => '"idem-php-collection-' . $n . '"',
+    ], (string) json_encode(['items' => [['id' => 'sku-1042', 'qty' => $qty]]]));
+    $expected = $qty === 2 ? 200 : 422;
+    check(($collected['status'] ?? 0) === $expected, "php collection qty $qty");
+}
 $private = $shop->handle('POST', 'https://shop.example/sacp/v1/checkout/prepare', [
     'content-type' => 'application/json',
     'sacp-agent-id' => 'agent:buyer',

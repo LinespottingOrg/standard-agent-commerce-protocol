@@ -183,6 +183,31 @@ test("search is unsigned shopping and a private webhook URL is refused", async (
   assert.equal(refused.status, 422, refused.body);
 });
 
+test("collection items accept quantities from 1 to 1000 only", async () => {
+  const agent = await agentKey();
+  const shop = shopFor(agent, await shopKey());
+  const collect = (qty, n) =>
+    shop.handle({
+      method: "POST",
+      targetUri: "https://shop.example/sacp/v1/collection/items",
+      headers: {
+        "content-type": "application/json",
+        "sacp-agent-id": "agent:buyer",
+        "sacp-agent-phase": "shopping",
+        "idempotency-key": `"idem-collection-${n}-0001"`,
+      },
+      body: Buffer.from(JSON.stringify({ items: [{ id: "sku-1042", qty }] })),
+    });
+  for (const [n, qty] of [-3, 0, 1001].entries()) {
+    const refused = await collect(qty, n);
+    assert.equal(refused.status, 422, `qty ${qty}: ${refused.body}`);
+    assert.equal(JSON.parse(refused.body).code, "validation_failed");
+  }
+  const accepted = await collect(2, 9);
+  assert.equal(accepted.status, 200, accepted.body);
+  assert.equal(JSON.parse(accepted.body).subtotal.amount, "2580.00");
+});
+
 test("the same nonce cannot be replayed", async () => {
   const agent = await agentKey();
   const shop = shopFor(agent, await shopKey());

@@ -302,7 +302,7 @@ final class Shop
             }
             $qty = (int) ($item['qty'] ?? 0);
             $unit = $this->minor($product['price']['amount']);
-            if ($unit === null || $qty < 1) {
+            if ($unit === null || $qty < 1 || $qty > 1000) {
                 return $this->problem('validation_failed', ['errors' => [['pointer' => '/items', 'detail' => 'Item is not valid.']]]);
             }
             $minor += $unit * $qty;
