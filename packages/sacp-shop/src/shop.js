@@ -820,7 +820,7 @@ export function createShop(options) {
       const product = await catalog.getProduct(item.id);
       if (!product) return problem("not_found");
       const unit = parseDecimal(product.price.amount, exp);
-      if (unit === null || !Number.isInteger(item.qty)) {
+      if (unit === null || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 1000) {
         return problem("validation_failed", { errors: [{ pointer: "/items", detail: "Item is not valid." }] });
       }
       subtotal = add(subtotal, multiply(unit, item.qty));
