@@ -146,7 +146,7 @@ final class Shop
     public function markConfirmed(string $checkoutId, string $orderId): ?array
     {
         $now = (int) ($this->now)();
-        $raw = $this->store->get('checkout', $checkoutId, $now + 86400 * 30);
+        $raw = $this->store->get('checkout', $checkoutId, $now);
         if ($raw === null) {
             return null;
         }
@@ -473,7 +473,7 @@ final class Shop
 
     private function load(string $id, string $agentId, int $now): ?array
     {
-        $raw = $this->store->get('checkout', $id, $now + 86400 * 30);
+        $raw = $this->store->get('checkout', $id, $now);
         if ($raw === null) {
             return null;
         }
